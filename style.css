@@ -1,0 +1,892 @@
+/* ===== VARIABLES Y RESET ===== */
+:root {
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --secondary: #a855f7;
+    --accent: #ec4899;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --bg-dark: #0b0f1a;
+    --bg-sidebar: #0f172a;
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --text-white: #f8fafc;
+    --text-gray: #94a3b8;
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --grad: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    overflow: hidden;
+    line-height: 1.6;
+}
+
+/* ===== LAYOUT PRINCIPAL ===== */
+.app-wrapper {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    height: 100vh;
+}
+
+/* ===== BARRA LATERAL ===== */
+.main-sidebar {
+    background: var(--bg-sidebar);
+    border-right: 1px solid var(--glass-border);
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 1.5rem;
+    position: relative;
+    z-index: 1000;
+}
+
+.sidebar-header { 
+    margin-bottom: 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 1.8rem;
+    font-weight: 800;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.logo-circle {
+    width: 38px; 
+    height: 38px;
+    border-radius: 10px;
+    background: var(--grad);
+}
+
+.mobile-close {
+    display: none;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1.8rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    line-height: 1;
+}
+
+.menu-label {
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: var(--text-gray);
+    margin: 2rem 0 1rem 1rem;
+    font-weight: 700;
+}
+
+.nav-link {
+    width: 100%;
+    padding: 16px 20px;
+    border: none;
+    background: transparent;
+    color: var(--text-gray);
+    text-align: left;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 14px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 8px;
+}
+
+.nav-link .icon {
+    font-size: 1.3rem;
+}
+
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    transform: translateX(6px);
+}
+
+.nav-link.active {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 12px 24px -6px rgba(99, 102, 241, 0.5);
+}
+
+.sidebar-footer { 
+    margin-top: auto; 
+    padding-top: 2rem; 
+}
+
+.user-card {
+    background: rgba(255,255,255,0.04);
+    padding: 1.2rem;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.user-card img { 
+    width: 48px; 
+    border-radius: 12px; 
+}
+
+.u-name { 
+    font-weight: 700; 
+    font-size: 1rem; 
+}
+
+.u-role { 
+    font-size: 0.85rem; 
+    color: var(--text-gray); 
+}
+
+/* ===== BOTÓN MENÚ MÓVIL ===== */
+.mobile-menu-btn {
+    display: none;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1.8rem;
+    cursor: pointer;
+    padding: 0.5rem;
+}
+
+/* ===== OVERLAY MÓVIL ===== */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 999;
+    backdrop-filter: blur(4px);
+}
+
+.sidebar-overlay.active {
+    display: block;
+}
+
+/* ===== ÁREA PRINCIPAL ===== */
+.main-viewport {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.view-header {
+    height: 90px;
+    padding: 0 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(11, 15, 26, 0.6);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    gap: 1rem;
+}
+
+.search-box {
+    background: rgba(255,255,255,0.06);
+    padding: 14px 24px;
+    border-radius: 14px;
+    flex: 1;
+    max-width: 450px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.search-box .search-icon {
+    font-size: 1.3rem;
+}
+
+.search-box input {
+    background: transparent;
+    border: none;
+    color: white;
+    outline: none;
+    width: 100%;
+    font-size: 1rem;
+}
+
+.header-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn-premium {
+    background: var(--grad);
+    border: none;
+    padding: 14px 28px;
+    border-radius: 12px;
+    color: white;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+    white-space: nowrap;
+}
+
+.btn-premium:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(99, 102, 241, 0.4);
+}
+
+/* ===== CONTENIDO ===== */
+.content-container {
+    flex: 1;
+    padding: 3rem;
+    overflow-y: auto;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn { 
+    from { 
+        opacity: 0; 
+        transform: translateY(20px); 
+    } 
+}
+
+.dash-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.dash-header p {
+    color: var(--text-gray);
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+/* ===== TARJETAS DE MÉTRICAS ===== */
+.dash-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 28px;
+    margin-bottom: 3rem;
+}
+
+.metric-card {
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: 28px;
+    border: 1px solid var(--glass-border);
+    transition: 0.3s;
+}
+
+.metric-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px -10px rgba(0,0,0,0.3);
+}
+
+.metric-card .title { 
+    font-size: 1rem; 
+    color: var(--text-gray); 
+    font-weight: 600;
+}
+
+.metric-card .val { 
+    font-size: 2.8rem; 
+    font-weight: 800; 
+    display: block; 
+    margin: 15px 0; 
+}
+
+.metric-card .trend { 
+    font-size: 0.9rem; 
+    color: var(--success); 
+    font-weight: 600;
+}
+
+/* ===== GESTOR DE TAREAS ===== */
+.task-interface {
+    background: var(--card-bg);
+    border-radius: 32px;
+    padding: 3rem;
+    border: 1px solid var(--glass-border);
+}
+
+.task-interface h2 {
+    font-size: 2.2rem;
+    margin-bottom: 2rem;
+}
+
+.input-row {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+}
+
+.main-input {
+    flex: 1;
+    min-width: 200px;
+    background: rgba(15, 23, 42, 0.6);
+    border: 2px solid var(--glass-border);
+    padding: 20px 28px;
+    border-radius: 18px;
+    color: white;
+    font-size: 1.1rem;
+    transition: 0.3s;
+}
+
+.main-input:focus { 
+    border-color: var(--primary); 
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+.btn-add {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0 38px;
+    border-radius: 18px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.3s;
+    white-space: nowrap;
+}
+
+.btn-add:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(99, 102, 241, 0.4);
+}
+
+/* ===== LISTA DE TAREAS ===== */
+.task-item {
+    background: rgba(255,255,255,0.04);
+    padding: 1.8rem 2.5rem;
+    border-radius: 22px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 6px solid var(--primary);
+    transition: 0.3s;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.task-item:hover { 
+    transform: translateX(6px); 
+    background: rgba(255,255,255,0.08); 
+}
+
+.task-item.done { 
+    border-left-color: var(--success); 
+    opacity: 0.6; 
+}
+
+.task-item.done span { 
+    text-decoration: line-through; 
+}
+
+.task-item > span {
+    font-size: 1.15rem;
+    font-weight: 500;
+    flex: 1;
+    min-width: 200px;
+}
+
+.task-item small {
+    font-size: 0.75rem;
+    color: var(--text-gray);
+}
+
+.action-btns { 
+    display: flex; 
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.btn-ui {
+    width: 48px; 
+    height: 48px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    color: white;
+    font-size: 1.3rem;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-ui:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+}
+
+.b-check { background: var(--success); }
+.b-edit { background: var(--warning); }
+.b-del { background: var(--danger); }
+
+/* ===== CALENDARIO ===== */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 12px;
+    background: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: 28px;
+    margin-top: 2rem;
+}
+
+.cal-day-name { 
+    text-align: center; 
+    color: var(--text-gray); 
+    font-size: 0.95rem; 
+    padding: 12px;
+    font-weight: 700;
+}
+
+.cal-cell {
+    aspect-ratio: 1/1;
+    background: hsla(0, 14%, 93%, 0.03);
+    border-radius: 14px;
+    padding: 15px;
+    font-size: 1.1rem;
+    border: 2px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cal-cell:hover {
+    background: rgba(255,255,255,0.08);
+    transform: scale(1.05);
+}
+
+.cal-cell.today { 
+    border-color: var(--primary); 
+    background: rgba(99, 102, 241, 0.15);
+    font-weight: 700;
+}
+
+/* ===== PIE DE PÁGINA ===== */
+.app-footer {
+    padding: 1.8rem 3rem;
+    border-top: 1px solid var(--glass-border);
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    color: var(--text-gray);
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.status-tag { 
+    margin-left: 20px; 
+}
+
+.status-tag strong { 
+    color: var(--success); 
+}
+
+/* ===== MODAL ===== */
+.modal-hidden { 
+    display: none !important; 
+}
+
+#modal-overlay {
+    position: fixed;
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(8px);
+    z-index: 1001;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+
+.modal-card {
+    background: var(--bg-sidebar);
+    padding: 3rem;
+    border-radius: 28px;
+    width: 100%;
+    max-width: 480px;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.modal-card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.modal-card input, .modal-card select, .modal-card textarea {
+    width: 100%;
+    margin: 20px 0;
+    padding: 18px 22px;
+    border-radius: 14px;
+    background: rgba(0,0,0,0.4);
+    border: 2px solid var(--glass-border);
+    color: white;
+    font-size: 1.1rem;
+}
+
+.modal-card input:focus, .modal-card select:focus, .modal-card textarea:focus {
+    border-color: var(--primary);
+    outline: none;
+}
+
+.modal-actions { 
+    display: flex; 
+    justify-content: flex-end; 
+    gap: 12px; 
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.btn-cancel {
+    background: rgba(255,255,255,0.05);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-cancel:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.btn-confirm { 
+    background: var(--primary); 
+    color: white; 
+    padding: 14px 28px; 
+    border-radius: 12px; 
+    border: none; 
+    cursor: pointer; 
+    font-size: 1rem;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.btn-confirm:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+/* ===== PROYECTOS ===== */
+.project-card {
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: 24px;
+    border: 1px solid var(--glass-border);
+}
+
+.project-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.project-card p {
+    color: var(--text-gray);
+    font-size: 1rem;
+}
+
+/* ===== SCROLLBAR PERSONALIZADO ===== */
+.content-container::-webkit-scrollbar {
+    width: 10px;
+}
+
+.content-container::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.02);
+}
+
+.content-container::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.4);
+    border-radius: 10px;
+}
+
+.content-container::-webkit-scrollbar-thumb:hover {
+    background: rgba(99, 102, 241, 0.6);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Tablets (768px - 1024px) */
+@media screen and (max-width: 1024px) {
+    .app-wrapper {
+        grid-template-columns: 280px 1fr;
+    }
+
+    .main-sidebar {
+        padding: 1.5rem 1rem;
+    }
+
+    .brand-logo {
+        font-size: 1.5rem;
+    }
+
+    .nav-link {
+        font-size: 0.95rem;
+        padding: 14px 16px;
+    }
+
+    .view-header {
+        padding: 0 2rem;
+    }
+
+    .content-container {
+        padding: 2rem;
+    }
+
+    .dash-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+    }
+
+    .metric-card .val {
+        font-size: 2.2rem;
+    }
+}
+
+/* Móviles (hasta 768px) */
+@media screen and (max-width: 768px) {
+    .app-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .main-sidebar {
+        position: fixed;
+        left: -100%;
+        top: 0;
+        width: 280px;
+        height: 100vh;
+        z-index: 1000;
+        transition: left 0.3s ease;
+        overflow-y: auto;
+    }
+
+    .main-sidebar.active {
+        left: 0;
+    }
+
+    .mobile-close {
+        display: block;
+    }
+
+    .mobile-menu-btn {
+        display: block;
+    }
+
+    .view-header {
+        padding: 0 1rem;
+        height: auto;
+        min-height: 80px;
+        flex-wrap: wrap;
+    }
+
+    .search-box {
+        order: 3;
+        width: 100%;
+        max-width: none;
+        margin-top: 1rem;
+    }
+
+    .header-actions {
+        order: 2;
+    }
+
+    .btn-premium {
+        padding: 10px 16px;
+        font-size: 0.9rem;
+    }
+
+    .content-container {
+        padding: 1.5rem 1rem;
+    }
+
+    .dash-header h1 {
+        font-size: 1.8rem;
+    }
+
+    .dash-header p {
+        font-size: 1rem;
+    }
+
+    .dash-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .task-interface {
+        padding: 1.5rem;
+        border-radius: 24px;
+    }
+
+    .task-interface h2 {
+        font-size: 1.6rem;
+    }
+
+    .input-row {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .main-input {
+        width: 100%;
+        padding: 16px 20px;
+        font-size: 1rem;
+    }
+
+    .btn-add {
+        width: 100%;
+        padding: 16px;
+    }
+
+    .task-item {
+        padding: 1.2rem 1rem;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .task-item > span {
+        width: 100%;
+        margin-bottom: 1rem;
+    }
+
+    .action-btns {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .btn-ui {
+        width: 42px;
+        height: 42px;
+        font-size: 1.1rem;
+    }
+
+    .calendar-grid {
+        padding: 1.5rem;
+        gap: 8px;
+    }
+
+    .cal-cell {
+        padding: 8px;
+        font-size: 0.9rem;
+    }
+
+    .cal-day-name {
+        font-size: 0.8rem;
+        padding: 8px;
+    }
+
+    .app-footer {
+        padding: 1.2rem 1rem;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-left, .footer-right {
+        width: 100%;
+    }
+
+    .status-tag {
+        margin-left: 0;
+        margin-top: 0.5rem;
+    }
+
+    .modal-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .modal-card h3 {
+        font-size: 1.5rem;
+    }
+
+    .modal-actions {
+        flex-direction: column;
+    }
+
+    .btn-cancel, .btn-confirm {
+        width: 100%;
+    }
+
+    .project-card {
+        padding: 1.5rem;
+    }
+}
+
+/* Móviles pequeños (hasta 480px) */
+@media screen and (max-width: 480px) {
+    .brand-logo {
+        font-size: 1.3rem;
+    }
+
+    .logo-circle {
+        width: 32px;
+        height: 32px;
+    }
+
+    .nav-link {
+        font-size: 0.9rem;
+        padding: 12px 14px;
+    }
+
+    .menu-label {
+        font-size: 0.7rem;
+    }
+
+    .user-card {
+        padding: 1rem;
+    }
+
+    .user-card img {
+        width: 40px;
+    }
+
+    .u-name {
+        font-size: 0.9rem;
+    }
+
+    .u-role {
+        font-size: 0.75rem;
+    }
+
+    .metric-card {
+        padding: 1.5rem;
+    }
+
+    .metric-card .val {
+        font-size: 2rem;
+    }
+
+    .task-interface h2 {
+        font-size: 1.4rem;
+    }
+}

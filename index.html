@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusTask Ultra | Sistema Empresarial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-wrapper">
+        <!-- BARRA LATERAL -->
+        <aside class="main-sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-logo">
+                    <div class="logo-circle"></div>
+                    <span>NexusTask <small>v3.0</small></span>
+                </div>
+                <button class="mobile-close" id="closeSidebar">✕</button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="menu-label">PRINCIPAL</div>
+                <button class="nav-link active" data-view="dashboard">
+                    <span class="icon">📊</span> Panel de Control
+                </button>
+                <button class="nav-link" data-view="tasks">
+                    <span class="icon">📝</span> Mis Tareas
+                </button>
+                
+                <div class="menu-label">PLANIFICACIÓN</div>
+                <button class="nav-link" data-view="projects">
+                    <span class="icon">📁</span> Proyectos
+                </button>
+                <button class="nav-link" data-view="calendar">
+                    <span class="icon">📅</span> Calendario
+                </button>
+
+                <div class="menu-label">SISTEMA</div>
+                <button class="nav-link" data-view="analytics">
+                    <span class="icon">📈</span> Estadísticas
+                </button>
+                <button class="nav-link" data-view="settings">
+                    <span class="icon">⚙️</span> Configuración
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-card">
+                    <img src="https://ui-avatars.com/api/?name=Admin+User&background=6366f1&color=fff" alt="Usuario">
+                    <div class="user-info">
+                        <p class="u-name">Admin Nexus</p>
+                        <p class="u-role">Administrador</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <div class="main-viewport">
+            <header class="view-header">
+                <button class="mobile-menu-btn" id="openSidebar">☰</button>
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" placeholder="Buscar tareas, proyectos...">
+                </div>
+                <div class="header-actions">
+                    <button class="btn-premium">⭐ Upgrade Pro</button>
+                </div>
+            </header>
+
+            <!-- ÁREA DE CONTENIDO DINÁMICO -->
+            <div id="dynamic-content" class="content-container">
+            </div>
+
+            <footer class="app-footer">
+                <div class="footer-left">
+                    <p>&copy; 2026 NexusTask. Todos los derechos reservados.</p>
+                </div>
+                <div class="footer-right">
+                    <span class="status-tag">Estado: <strong>Activo</strong></span>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Overlay para móvil -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MODAL UNIVERSAL PARA EDITAR/AGREGAR -->
+    <div id="modal-overlay" class="modal-hidden">
+        <div class="modal-card">
+            <h3 id="modal-title">Editar</h3>
+            <input type="text" id="modal-input" placeholder="Nombre...">
+            <input type="date" id="modal-fecha" style="margin-top: 10px;">
+            
+            <!-- Campos adicionales para proyectos -->
+            <select id="modal-estado" style="width: 100%; margin: 20px 0; padding: 18px 22px; border-radius: 14px; background: rgba(0,0,0,0.4); border: 2px solid var(--glass-border); color: white; font-size: 1.1rem; display:none;">
+                <option value="Planificación">📋 Planificación</option>
+                <option value="En Desarrollo">🚧 En Desarrollo</option>
+                <option value="En Revisión">👀 En Revisión</option>
+                <option value="Completado">✅ Completado</option>
+                <option value="Pausado">⏸️ Pausado</option>
+            </select>
+            
+            <textarea id="modal-descripcion" placeholder="Descripción del proyecto..." style="width: 100%; margin: 20px 0; padding: 18px 22px; border-radius: 14px; background: rgba(0,0,0,0.4); border: 2px solid var(--glass-border); color: white; font-size: 1rem; min-height: 100px; resize: vertical; font-family: inherit; display:none;"></textarea>
+            
+            <div class="modal-actions">
+                <button id="modal-cancel" class="btn-cancel">Cancelar</button>
+                <button id="modal-save" class="btn-confirm">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mostrar/ocultar campos del modal según el contexto
+        document.addEventListener('DOMContentLoaded', function() {
+            const modalFecha = document.getElementById('modal-fecha');
+            const modalEstado = document.getElementById('modal-estado');
+            const modalDescripcion = document.getElementById('modal-descripcion');
+            
+            // Observar cambios en el título del modal para mostrar campos relevantes
+            const observer = new MutationObserver(function(mutations) {
+                const title = document.getElementById('modal-title').textContent;
+                
+                if (title.includes('Proyecto')) {
+                    // Modo proyecto - mostrar TODOS los campos
+                    if (modalFecha) modalFecha.style.display = 'block';
+                    if (modalEstado) modalEstado.style.display = 'block';
+                    if (modalDescripcion) modalDescripcion.style.display = 'block';
+                } else {
+                    // Modo tarea - solo fecha
+                    if (modalFecha) modalFecha.style.display = 'block';
+                    if (modalEstado) modalEstado.style.display = 'none';
+                    if (modalDescripcion) modalDescripcion.style.display = 'none';
+                }
+            });
+            
+            observer.observe(document.getElementById('modal-title'), { 
+                childList: true, 
+                characterData: true, 
+                subtree: true 
+            });
+
+            // Control del menú móvil
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            const openBtn = document.getElementById('openSidebar');
+            const closeBtn = document.getElementById('closeSidebar');
+
+            openBtn.addEventListener('click', function() {
+                sidebar.classList.add('active');
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+
+            function closeSidebar() {
+                sidebar.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            closeBtn.addEventListener('click', closeSidebar);
+            overlay.addEventListener('click', closeSidebar);
+
+            // Cerrar sidebar al hacer clic en un link (móvil)
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function() {
+                    if (window.innerWidth <= 768) {
+                        closeSidebar();
+                    }
+                });
+            });
+        });
+    </script>
+    
+    <script src="app.js"></script>
+</body>
+</html>
